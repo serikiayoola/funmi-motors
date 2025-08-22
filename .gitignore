@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+env/
+*.egg-info/
+
+# Build artifacts
+build/
+dist/
+*.log
+
+# Briefcase / Toga
+.client/
+.briefcase/
+client/build/
+
+# IDE
+.idea/
+.vscode/
+
+# OS cruft
+.DS_Store
+
+# Local DBs
+dev.db
+ci.db

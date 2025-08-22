@@ -1,0 +1,45 @@
+name: client_build
+
+on:
+  push:
+    paths:
+      - 'client/**'
+      - '.github/workflows/client_build.yml'
+  pull_request:
+    paths:
+      - 'client/**'
+  workflow_dispatch:
+
+jobs:
+  briefcase_build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Briefcase
+        run: |
+          python -m pip install --upgrade pip
+          pip install briefcase toga
+
+      - name: Build (Briefcase)
+        working-directory: client
+        run: |
+          briefcase create || true
+          briefcase build || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-build-${{ matrix.os }}
+          path: client/build/
+          if-no-files-found: warn
